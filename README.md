@@ -25,7 +25,7 @@ Synthetic client → Nginx and Flask → PostgreSQL → Prometheus and Grafana. 
 
 ### Step 1 — Prepare the test
 
-Seed a disposable Orders database with known values. Send periodic requests and compare each response with the expected records.
+Seed a disposable application database with known values. Send periodic requests and compare each response with the expected records.
 
 ### Step 2 — Implement the control
 
