@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img">
   <title>Application observability: metrics, traces and logs</title>
-  <desc>Prometheus scrapes the synthetic probe and Grafana displays its metrics. In the separate drill, the OpenTelemetry Collector sends application spans to Tempo and application logs to Loki.</desc>
+  <desc>Prometheus scrapes request metrics and database connection samples. Grafana displays the four golden signals. In the separate drill, the OpenTelemetry Collector sends application spans to Tempo and application logs to Loki.</desc>
   <rect width="1040" height="640" fill="white" />
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -9,20 +9,20 @@
     </marker>
   </defs>
   <text x="32" y="48" fill="#20384e" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="start">Application observability on AWS</text>
-  <text x="32" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">SLO measurement</text>
+  <text x="32" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">Four golden signals</text>
   <text x="424" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">Temporary trace and log drill</text>
   <rect x="32" y="134" width="336" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
-  <text x="200.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Synthetic probe</text>
-  <text x="200.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Checks response contents</text>
-  <text x="200.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">and measures elapsed time.</text>
+  <text x="200.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Probe and database samples</text>
+  <text x="200.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Record request outcomes and timing,</text>
+  <text x="200.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">plus PostgreSQL connection usage.</text>
   <rect x="32" y="295" width="336" height="105" rx="10" fill="#ede6f6" stroke="#9778ab" />
   <text x="200.0" y="328" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Prometheus</text>
-  <text x="200.0" y="355" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Scrapes the probe for</text>
-  <text x="200.0" y="375" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">correctness and latency metrics.</text>
+  <text x="200.0" y="355" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Scrapes the exporter for request</text>
+  <text x="200.0" y="375" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">metrics and database samples.</text>
   <rect x="32" y="456" width="336" height="105" rx="10" fill="#e5f3e6" stroke="#65946c" />
   <text x="200.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana dashboard</text>
-  <text x="200.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Shows trends across the</text>
-  <text x="200.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">measurement window.</text>
+  <text x="200.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Traffic, latency, errors,</text>
+  <text x="200.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">and connection-slot saturation.</text>
   <rect x="424" y="134" width="274" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
   <text x="561.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Flask and psycopg2</text>
   <text x="561.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Emit request and SQL spans</text>

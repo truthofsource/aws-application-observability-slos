@@ -8,19 +8,19 @@
         <mxCell id="h1" parent="1" vertex="1" value="Application observability on AWS" style="text;align=left;verticalAlign=middle;fontColor=#20384e;fontFamily=Arial;fontStyle=1;fontSize=32;strokeColor=none;fillColor=none;">
           <mxGeometry x="32" y="16" width="968" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h2" parent="1" vertex="1" value="SLO measurement" style="text;align=left;verticalAlign=middle;fontColor=#20384e;fontFamily=Arial;fontStyle=1;fontSize=21;strokeColor=none;fillColor=none;">
+        <mxCell id="h2" parent="1" vertex="1" value="Four golden signals" style="text;align=left;verticalAlign=middle;fontColor=#20384e;fontFamily=Arial;fontStyle=1;fontSize=21;strokeColor=none;fillColor=none;">
           <mxGeometry x="32" y="82" width="336" height="29" as="geometry" />
         </mxCell>
         <mxCell id="h3" parent="1" vertex="1" value="Temporary trace and log drill" style="text;align=left;verticalAlign=middle;fontColor=#20384e;fontFamily=Arial;fontStyle=1;fontSize=21;strokeColor=none;fillColor=none;">
           <mxGeometry x="424" y="82" width="576" height="29" as="geometry" />
         </mxCell>
-        <mxCell id="probe" parent="1" vertex="1" value="&lt;b&gt;Synthetic probe&lt;/b&gt;&lt;br/&gt;Checks response contents&lt;br/&gt;and measures elapsed time." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#e1effe;strokeColor=#5782b2;">
+        <mxCell id="probe" parent="1" vertex="1" value="&lt;b&gt;Probe and database samples&lt;/b&gt;&lt;br/&gt;Record request outcomes and timing,&lt;br/&gt;plus PostgreSQL connection usage." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#e1effe;strokeColor=#5782b2;">
           <mxGeometry x="32" y="134" width="336" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="prom" parent="1" vertex="1" value="&lt;b&gt;Prometheus&lt;/b&gt;&lt;br/&gt;Scrapes the probe for&lt;br/&gt;correctness and latency metrics." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#ede6f6;strokeColor=#9778ab;">
+        <mxCell id="prom" parent="1" vertex="1" value="&lt;b&gt;Prometheus&lt;/b&gt;&lt;br/&gt;Scrapes the exporter for request&lt;br/&gt;metrics and database samples." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#ede6f6;strokeColor=#9778ab;">
           <mxGeometry x="32" y="295" width="336" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="grafana" parent="1" vertex="1" value="&lt;b&gt;Grafana dashboard&lt;/b&gt;&lt;br/&gt;Shows trends across the&lt;br/&gt;measurement window." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#e5f3e6;strokeColor=#65946c;">
+        <mxCell id="grafana" parent="1" vertex="1" value="&lt;b&gt;Grafana dashboard&lt;/b&gt;&lt;br/&gt;Traffic, latency, errors,&lt;br/&gt;and connection-slot saturation." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#e5f3e6;strokeColor=#65946c;">
           <mxGeometry x="32" y="456" width="336" height="105" as="geometry" />
         </mxCell>
         <mxCell id="spans" parent="1" vertex="1" value="&lt;b&gt;Flask and psycopg2&lt;/b&gt;&lt;br/&gt;Emit request and SQL spans&lt;br/&gt;over OTLP/HTTP." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontColor=#20384e;fontSize=17;fontFamily=Arial;fillColor=#e1effe;strokeColor=#5782b2;">
