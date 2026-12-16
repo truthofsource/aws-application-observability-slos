@@ -10,16 +10,21 @@ A successful HTTP status can hide wrong order data or an unacceptably slow datab
 
 ## What Was Built
 
-Synthetic client → Nginx and Flask → PostgreSQL → Prometheus and Grafana. The diagram follows the implementation and verification sequence.
+The synthetic probe called the application through the load balancer and checked the returned records. Prometheus scraped the probe’s metrics, and Grafana displayed request correctness and latency over the measurement window.
+
+In a separate drill on the sandbox API host, **OpenTelemetry (OTel)** showed what happened inside a single request. Flask and the PostgreSQL driver (psycopg2) emitted spans over OTLP/HTTP to a temporary **OpenTelemetry Collector**. The Collector forwarded traces to **Grafana Tempo**. Its filelog receiver read application events from a dedicated JSON log and forwarded them to **Grafana Loki**. Each event carried the request’s trace ID so the operator could find the matching log and trace.
 
 ## Tools Used and What They Do
 
 | Component | Responsibility |
 | --- | --- |
 | Synthetic client | Check the response contents. |
-| Nginx and Flask | Correlate the request and spans. |
-| PostgreSQL | Measure the client-side SQL call. |
-| Prometheus and Grafana | Summarize correctness and latency. |
+| Nginx, Flask and PostgreSQL | Serve the request through the web, API and database tiers. |
+| Prometheus and Grafana | Collect probe metrics and display correctness and latency over time. |
+| OpenTelemetry instrumentation | Record the Flask request span and the driver’s SQL spans. |
+| OpenTelemetry Collector | Receive spans over OTLP/HTTP, read the application log with filelog, and route each signal to its backend. |
+| Grafana Tempo | Retrieve the request trace and inspect its spans. |
+| Grafana Loki | Find the application event with the same trace ID and inspect the recorded outcome. |
 
 ## Step by Step
 
@@ -29,11 +34,11 @@ Seed a disposable application database with known values. Send periodic requests
 
 ### Step 2 — Implement the control
 
-Pass the trace identifier through the proxy and application. Compare a slow request with its application and SQL spans.
+For the tracing drill, instrument the test API and database driver, and include the current trace ID in each application event. Configure the Collector’s trace pipeline for Tempo and its log pipeline for Loki.
 
 ### Step 3 — Verify the outcome
 
-Choose a measurement window and count every scheduled attempt. Report correctness and latency with their denominators and save the samples.
+Retrieve one request trace from Tempo and find the event with the same trace ID in Loki. For the separate SLO measurement, count every scheduled attempt and report how many returned the expected data within the latency target.
 
 ## Verification Command
 
@@ -47,7 +52,9 @@ curl --fail --silent --show-error "$ORDERS_URL"
 
 In one ten-minute window 599 of 600 attempts returned the expected data. Of those 599 good attempts, 579 completed within 100 ms.
 
-The external probe compared the returned order values, so an HTTP 200 could still count as a bad result. The trace drill and the ten-minute SLO window were separate measurements; avoid combining their timing samples.
+The external probe compared returned values with the fixture, so a response with HTTP 200 could still count as incorrect.
+
+**Collector drill.** A healthy request returned HTTP 200, with a Flask server span, a SQL client span and a matching log entry. Pointing the test worker at a closed database port produced HTTP 503. Tempo showed the error on the server span and Loki identified PostgreSQL in the corresponding event. The connection failed before a query ran. Restoring the database settings on the same test port brought back HTTP 200 and a SQL span. The verifier matched trace IDs across both backends before the temporary services were stopped.
 
 ## Troubleshooting Lessons
 

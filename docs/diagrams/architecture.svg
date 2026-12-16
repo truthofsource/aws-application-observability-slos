@@ -1,1 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="740" viewBox="0 0 1040 740"><title>Application Observability and SLOs with Prometheus and Grafana</title><rect width="1040" height="740" fill="white"/><text x="40" y="38" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#223952">PROJECT ARCHITECTURE  /  AWS CLOUD ENGINEERING</text><text x="40" y="83" text-anchor="start" font-family="Arial,sans-serif" font-size="29" font-weight="bold" fill="#223952">Application Observability and SLOs with Prometheus and Grafana</text><text x="40" y="116" text-anchor="start" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#223952">Implementation and verification sequence</text><rect x="210" y="150" width="620" height="105" rx="12" fill="#e1effe" stroke="#5782b2" stroke-width="2"/><text x="247" y="195" text-anchor="start" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#5782b2">1</text><text x="520" y="196" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#223952">Synthetic client</text><text x="520" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#30455b">Check the response contents</text><path d="M520 255v29m-7 -7 7 7 7 -7" fill="none" stroke="#62758c" stroke-width="2"/><rect x="210" y="290" width="620" height="105" rx="12" fill="#ede6f6" stroke="#9778ab" stroke-width="2"/><text x="247" y="335" text-anchor="start" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#9778ab">2</text><text x="520" y="336" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#223952">Nginx and Flask</text><text x="520" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#30455b">Correlate the request and spans</text><path d="M520 395v29m-7 -7 7 7 7 -7" fill="none" stroke="#62758c" stroke-width="2"/><rect x="210" y="430" width="620" height="105" rx="12" fill="#e5f3e6" stroke="#65946c" stroke-width="2"/><text x="247" y="475" text-anchor="start" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#65946c">3</text><text x="520" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#223952">PostgreSQL</text><text x="520" y="508" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#30455b">Measure the client-side SQL call</text><path d="M520 535v29m-7 -7 7 7 7 -7" fill="none" stroke="#62758c" stroke-width="2"/><rect x="210" y="570" width="620" height="105" rx="12" fill="#fff0ce" stroke="#ae8742" stroke-width="2"/><text x="247" y="615" text-anchor="start" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ae8742">4</text><text x="520" y="616" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#223952">Prometheus and Grafana</text><text x="520" y="648" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#30455b">Summarize correctness and latency</text></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img">
+  <title>Application observability: metrics, traces and logs</title>
+  <desc>Prometheus scrapes the synthetic probe and Grafana displays its metrics. In the separate drill, the OpenTelemetry Collector sends application spans to Tempo and application logs to Loki.</desc>
+  <rect width="1040" height="640" fill="white" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52677b" />
+    </marker>
+  </defs>
+  <text x="32" y="48" fill="#20384e" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="start">Application observability on AWS</text>
+  <text x="32" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">SLO measurement</text>
+  <text x="424" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">Temporary trace and log drill</text>
+  <rect x="32" y="134" width="336" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
+  <text x="200.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Synthetic probe</text>
+  <text x="200.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Checks response contents</text>
+  <text x="200.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">and measures elapsed time.</text>
+  <rect x="32" y="295" width="336" height="105" rx="10" fill="#ede6f6" stroke="#9778ab" />
+  <text x="200.0" y="328" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Prometheus</text>
+  <text x="200.0" y="355" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Scrapes the probe for</text>
+  <text x="200.0" y="375" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">correctness and latency metrics.</text>
+  <rect x="32" y="456" width="336" height="105" rx="10" fill="#e5f3e6" stroke="#65946c" />
+  <text x="200.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana dashboard</text>
+  <text x="200.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Shows trends across the</text>
+  <text x="200.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">measurement window.</text>
+  <rect x="424" y="134" width="274" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
+  <text x="561.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Flask and psycopg2</text>
+  <text x="561.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Emit request and SQL spans</text>
+  <text x="561.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">over OTLP/HTTP.</text>
+  <rect x="734" y="134" width="274" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
+  <text x="871.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Application log</text>
+  <text x="871.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Writes JSON events with</text>
+  <text x="871.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">the current trace ID.</text>
+  <rect x="424" y="295" width="584" height="105" rx="10" fill="#ede6f6" stroke="#9778ab" />
+  <text x="716.0" y="328" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">OpenTelemetry Collector</text>
+  <text x="716.0" y="355" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Receives traces over OTLP and reads logs with filelog.</text>
+  <text x="716.0" y="375" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Batches and forwards each signal to its backend.</text>
+  <rect x="424" y="456" width="274" height="105" rx="10" fill="#fff0ce" stroke="#ae8742" />
+  <text x="561.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana Tempo</text>
+  <text x="561.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Stores traces for inspecting</text>
+  <text x="561.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">individual spans.</text>
+  <rect x="734" y="456" width="274" height="105" rx="10" fill="#fff0ce" stroke="#ae8742" />
+  <text x="871.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana Loki</text>
+  <text x="871.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Stores log events for lookup</text>
+  <text x="871.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">by the same trace ID.</text>
+  <path d="M200 239 V293" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M200 400 V454" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M561 239 V293" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M871 239 V293" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M561 400 V454" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M871 400 V454" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="32" y="617" fill="#20384e" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start">A shared trace ID links a request in Tempo to its application event in Loki.</text>
+</svg>
