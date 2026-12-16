@@ -1,6 +1,6 @@
-# Orders Observability and SLOs
+# Application Observability and SLOs with Prometheus and Grafana
 
-[![Orders Observability and SLOs](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![Application Observability and SLOs with Prometheus and Grafana](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 [View SVG](docs/diagrams/architecture.svg) · [Download PNG](docs/diagrams/architecture.png) · [Edit in draw.io](docs/diagrams/architecture.drawio)
 
