@@ -1,53 +1,37 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img">
-  <title>Application observability: metrics, traces and logs</title>
-  <desc>Prometheus scrapes request metrics and database connection samples. Grafana displays the four golden signals. In the separate drill, the OpenTelemetry Collector sends application spans to Tempo and application logs to Loki.</desc>
-  <rect width="1040" height="640" fill="white" />
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#52677b" />
-    </marker>
-  </defs>
-  <text x="32" y="48" fill="#20384e" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="start">Application observability on AWS</text>
-  <text x="32" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">Four golden signals</text>
-  <text x="424" y="103" fill="#20384e" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="start">Temporary trace and log drill</text>
-  <rect x="32" y="134" width="336" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
-  <text x="200.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Probe and database samples</text>
-  <text x="200.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Record request outcomes and timing,</text>
-  <text x="200.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">plus PostgreSQL connection usage.</text>
-  <rect x="32" y="295" width="336" height="105" rx="10" fill="#ede6f6" stroke="#9778ab" />
-  <text x="200.0" y="328" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Prometheus</text>
-  <text x="200.0" y="355" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Scrapes the exporter for request</text>
-  <text x="200.0" y="375" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">metrics and database samples.</text>
-  <rect x="32" y="456" width="336" height="105" rx="10" fill="#e5f3e6" stroke="#65946c" />
-  <text x="200.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana dashboard</text>
-  <text x="200.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Traffic, latency, errors,</text>
-  <text x="200.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">and connection-slot saturation.</text>
-  <rect x="424" y="134" width="274" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
-  <text x="561.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Flask and psycopg2</text>
-  <text x="561.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Emit request and SQL spans</text>
-  <text x="561.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">over OTLP/HTTP.</text>
-  <rect x="734" y="134" width="274" height="105" rx="10" fill="#e1effe" stroke="#5782b2" />
-  <text x="871.0" y="167" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Application log</text>
-  <text x="871.0" y="194" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Writes JSON events with</text>
-  <text x="871.0" y="214" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">the current trace ID.</text>
-  <rect x="424" y="295" width="584" height="105" rx="10" fill="#ede6f6" stroke="#9778ab" />
-  <text x="716.0" y="328" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">OpenTelemetry Collector</text>
-  <text x="716.0" y="355" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Receives traces over OTLP and reads logs with filelog.</text>
-  <text x="716.0" y="375" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Batches and forwards each signal to its backend.</text>
-  <rect x="424" y="456" width="274" height="105" rx="10" fill="#fff0ce" stroke="#ae8742" />
-  <text x="561.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana Tempo</text>
-  <text x="561.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Stores traces for inspecting</text>
-  <text x="561.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">individual spans.</text>
-  <rect x="734" y="456" width="274" height="105" rx="10" fill="#fff0ce" stroke="#ae8742" />
-  <text x="871.0" y="489" fill="#20384e" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Grafana Loki</text>
-  <text x="871.0" y="516" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Stores log events for lookup</text>
-  <text x="871.0" y="536" fill="#20384e" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">by the same trace ID.</text>
-  <path d="M200 239 V293" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
-  <path d="M200 400 V454" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
-  <path d="M561 239 V293" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
-  <path d="M871 239 V293" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
-  <path d="M561 400 V454" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
-  <path d="M871 400 V454" stroke="#52677b" fill="none" stroke-width="2" marker-end="url(#arrow)" />
-  <text x="32" y="617" fill="#20384e" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start">A shared trace ID links a request in Tempo to its application event in Loki.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 912" role="img" aria-labelledby="title desc">
+<title id="title">Application SLOs with OpenTelemetry, Prometheus and Grafana on AWS</title>
+<desc id="desc">Measure the four golden signals and correlate a failed API request with PostgreSQL traces and logs.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif">
+<text x="34" y="26" font-size="15" font-weight="700" fill="#126861" text-anchor="start" dominant-baseline="central" data-max="992">AWS CLOUD ENGINEERING    /    APPLICATION OBSERVABILITY</text>
+<text x="34" y="68" font-size="28" font-weight="700" fill="#102D46" text-anchor="start" dominant-baseline="central" data-max="992">Application SLOs with OpenTelemetry, Prometheus and Grafana on AWS</text>
+<text x="34" y="110" font-size="19" font-weight="400" fill="#354F65" text-anchor="start" dominant-baseline="central" data-max="992">How can a team detect incorrect data, slow requests and database failures behind a healthy endpoint?</text>
+<rect x="54" y="151" width="952" height="114" rx="12" fill="#F0F6FC" stroke="#ACC7DF" stroke-width="1.5"/>
+<text x="530.0" y="180" font-size="22" font-weight="700" fill="#102D46" text-anchor="middle" dominant-baseline="central" data-max="918">Measure the application from the client</text>
+<text x="530.0" y="210" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="918">A synthetic probe called the load balancer and compared returned records with known data.</text>
+<text x="530.0" y="240" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="918">Prometheus collected the results. Grafana displayed the four golden signals.</text>
+<path d="M530 266v24" stroke="#47657B" stroke-width="2.4"/><path d="M524 289h12l-6 11z" fill="#47657B"/>
+<rect x="54" y="301" width="952" height="114" rx="12" fill="#E5F3F5" stroke="#6DB0B9" stroke-width="1.5"/>
+<text x="530.0" y="330" font-size="22" font-weight="700" fill="#085F69" text-anchor="middle" dominant-baseline="central" data-max="918">Trace a request in a separate diagnostic drill</text>
+<text x="530.0" y="360" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="918">Flask and PostgreSQL driver spans flowed through the OpenTelemetry Collector to Tempo.</text>
+<text x="530.0" y="390" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="918">The Collector sent application logs to Loki. A shared trace ID linked the two views.</text>
+<path d="M530 416V445H272V463" stroke="#47657B" stroke-width="2.4" fill="none"/><path d="M266 463h12l-6 11z" fill="#47657B"/>
+<rect x="34" y="475" width="476" height="177" rx="12" fill="#EFF0FD" stroke="#ACB0E6" stroke-width="1.5"/>
+<text x="272.0" y="504" font-size="22" font-weight="700" fill="#3D4385" text-anchor="middle" dominant-baseline="central" data-max="442">Traffic and errors</text>
+<text x="272.0" y="534" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="442">Track requests per second and incorrect</text>
+<text x="272.0" y="564" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="442">responses. In ten minutes, 599 of 600</text>
+<text x="272.0" y="594" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="442">attempts returned the expected data.</text>
+<path d="M272 653V678H272V692" stroke="#47657B" stroke-width="2.4" fill="none"/><path d="M266 692h12l-6 11z" fill="#47657B"/>
+<path d="M530 416V445H788V463" stroke="#47657B" stroke-width="2.4" fill="none"/><path d="M782 463h12l-6 11z" fill="#47657B"/>
+<rect x="550" y="475" width="476" height="177" rx="12" fill="#EBF7EF" stroke="#8ABCA3" stroke-width="1.5"/>
+<text x="788.0" y="504" font-size="22" font-weight="700" fill="#135D47" text-anchor="middle" dominant-baseline="central" data-max="442">Latency and saturation</text>
+<text x="788.0" y="534" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="442">Of 599 correct responses, 579 finished</text>
+<text x="788.0" y="564" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="442">within 100 ms. Track PostgreSQL slots</text>
+<text x="788.0" y="594" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="442">in use and available to ordinary clients.</text>
+<path d="M788 653V678H788V692" stroke="#47657B" stroke-width="2.4" fill="none"/><path d="M782 692h12l-6 11z" fill="#47657B"/>
+<rect x="54" y="704" width="952" height="114" rx="12" fill="#FFF7DF" stroke="#DDC273" stroke-width="1.5"/>
+<text x="530.0" y="733" font-size="22" font-weight="700" fill="#805807" text-anchor="middle" dominant-baseline="central" data-max="918">Follow a failed request from HTTP 503 to recovery</text>
+<text x="530.0" y="763" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="918">A closed database port caused the connection to fail before a query ran. Tempo showed the error.</text>
+<text x="530.0" y="793" font-size="19" font-weight="400" fill="#354F65" text-anchor="middle" dominant-baseline="central" data-max="918">Loki identified PostgreSQL. Restoring the database settings brought back HTTP 200.</text>
+<text x="530.0" y="865" font-size="18" font-weight="700" fill="#185C72" text-anchor="middle" dominant-baseline="central" data-max="992">Measure the four golden signals and correlate a failed API request with PostgreSQL traces and logs.</text>
+</g></svg>

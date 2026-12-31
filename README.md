@@ -1,12 +1,12 @@
-# Application Observability and SLOs with Prometheus and Grafana
+# Application SLOs with OpenTelemetry, Prometheus and Grafana on AWS
 
-[![Application Observability and SLOs with Prometheus and Grafana](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![Application SLOs with OpenTelemetry, Prometheus and Grafana on AWS](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 [View SVG](docs/diagrams/architecture.svg) · [Download PNG](docs/diagrams/architecture.png) · [Edit in draw.io](docs/diagrams/architecture.drawio)
 
 ## The Business Problem
 
-A successful HTTP status can hide wrong order data or an unacceptably slow database call.
+A service can return HTTP 200 while showing the wrong order or taking too long. The team needs service level objectives (SLOs) based on what users receive and a way to trace a failed request back to its cause.
 
 ## What Was Built
 
@@ -41,15 +41,15 @@ During the capacity drill, two held connections moved the gauge while approximat
 
 ## Step by Step
 
-### Step 1 — Prepare the test
+### Step 1 — Measure response correctness and latency
 
 Seed a disposable application database with known values. Send periodic requests and compare each response with the expected records.
 
-### Step 2 — Implement the control
+### Step 2 — Connect traces and logs with a shared ID
 
 For the tracing drill, instrument the test API and database driver, and include the current trace ID in each application event. Configure the Collector’s trace pipeline for Tempo and its log pipeline for Loki.
 
-### Step 3 — Verify the outcome
+### Step 3 — Trace the database fault and verify recovery
 
 Retrieve one request trace from Tempo and find the event with the same trace ID in Loki. For the separate SLO measurement, count every scheduled attempt and report how many returned the expected data within the latency target.
 
